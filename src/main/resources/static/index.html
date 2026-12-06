@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Preparation Portal</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar (Visible when authenticated) -->
+    <header id="navbar" class="navbar hidden">
+        <div class="nav-container">
+            <div class="nav-brand" onclick="navigateTo('dashboard')">
+                <span class="brand-icon">🎓</span>
+                <span class="brand-text">Placement Portal</span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <button class="nav-link active" data-view="dashboard" onclick="navigateTo('dashboard')">Dashboard</button>
+                <button class="nav-link" data-view="aptitude" onclick="navigateTo('aptitude')">Aptitude</button>
+                <button class="nav-link" data-view="technical" onclick="navigateTo('technical')">Technical Prep</button>
+                <button class="nav-link" data-view="mock-test" onclick="navigateTo('mock-test')">Mock Test</button>
+                <button class="nav-link" data-view="resume" onclick="navigateTo('resume')">Resume Analyzer</button>
+            </nav>
+            <div class="nav-user">
+                <span id="navUserName" class="user-pill">Student</span>
+                <button class="btn btn-outline-sm" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- 1. AUTHENTICATION VIEW -->
+        <section id="auth-view" class="auth-wrapper">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Placement Preparation Portal</h1>
+                    <p>Your all-in-one campus placement readiness platform</p>
+                </div>
+                <div class="auth-tabs">
+                    <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                    <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                    <div id="loginError" class="alert alert-error hidden"></div>
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" required placeholder="student@college.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login to Portal</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
+                    <div id="registerError" class="alert alert-error hidden"></div>
+                    <div id="registerSuccess" class="alert alert-success hidden"></div>
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" required minlength="2" placeholder="e.g. Aarav Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" required placeholder="student@college.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password (min 6 characters)</label>
+                        <input type="password" id="regPassword" required minlength="6" placeholder="Create a strong password">
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Placement Roles (Select one or more)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="regRoles" value="FRONTEND_DEVELOPER">
+                                <span>Frontend Developer</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="regRoles" value="BACKEND_DEVELOPER">
+                                <span>Backend Developer</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="regRoles" value="DATA_ANALYST">
+                                <span>Data Analyst</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Student Account</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. STUDENT DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view hidden">
+            <div class="welcome-banner">
+                <div>
+                    <h2>Welcome back, <span id="dashStudentName">Student</span>! 👋</h2>
+                    <p>Prepare systematically for your upcoming campus placements.</p>
+                </div>
+                <div class="role-badges-container">
+                    <span class="role-label">Your Target Roles:</span>
+                    <div id="dashRoleBadges" class="role-badges"></div>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="feature-card" onclick="navigateTo('aptitude')">
+                    <div class="card-icon blue">🧮</div>
+                    <h3>Aptitude Practice</h3>
+                    <p>Practice Quantitative, Logical Reasoning, Verbal Ability, and Data Interpretation.</p>
+                    <span class="card-link">Start Practicing →</span>
+                </div>
+
+                <div class="feature-card" onclick="navigateTo('technical')">
+                    <div class="card-icon purple">💻</div>
+                    <h3>Technical Interview Prep</h3>
+                    <p>Role-specific MCQs and common interview Q&A for Frontend, Backend, and Data Analyst.</p>
+                    <span class="card-link">Explore Roles →</span>
+                </div>
+
+                <div class="feature-card" onclick="navigateTo('mock-test')">
+                    <div class="card-icon orange">⏱️</div>
+                    <h3>Mini Mock Tests</h3>
+                    <p>Timed assessment combining aptitude and technical questions with instant results.</p>
+                    <span class="card-link">Take a Mock Test →</span>
+                </div>
+
+                <div class="feature-card" onclick="navigateTo('resume')">
+                    <div class="card-icon green">📄</div>
+                    <h3>Resume Analyzer</h3>
+                    <p>Compare your resume against a job description to find matched and missing skills.</p>
+                    <span class="card-link">Analyze Resume →</span>
+                </div>
+            </div>
+
+            <!-- Dataset Import Utility -->
+            <div class="panel import-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Question Dataset Import (CSV)</h3>
+                        <p class="muted">Upload a structured CSV file to add questions to Aptitude & Technical banks.</p>
+                    </div>
+                </div>
+                <form id="importForm" class="import-form" onsubmit="handleDatasetImport(event)">
+                    <input type="file" id="csvFileInput" accept=".csv" required>
+                    <button type="submit" class="btn btn-secondary">Import CSV Dataset</button>
+                </form>
+                <div id="importResult" class="alert hidden" style="margin-top: 12px;"></div>
+            </div>
+        </section>
+
+        <!-- 3. APTITUDE PRACTICE VIEW -->
+        <section id="aptitude-view" class="view hidden">
+            <div class="section-header">
+                <h2>Aptitude Practice</h2>
+                <p>Select a category and difficulty level to practice placement aptitude questions.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="pill-group" id="aptitudeCategories">
+                    <button class="pill active" onclick="selectAptitudeCategory('Quantitative Aptitude', this)">Quantitative Aptitude</button>
+                    <button class="pill" onclick="selectAptitudeCategory('Logical Reasoning', this)">Logical Reasoning</button>
+                    <button class="pill" onclick="selectAptitudeCategory('Verbal Ability', this)">Verbal Ability</button>
+                    <button class="pill" onclick="selectAptitudeCategory('Data Interpretation', this)">Data Interpretation</button>
+                </div>
+                <div class="filter-select">
+                    <label for="aptDifficulty">Difficulty:</label>
+                    <select id="aptDifficulty" onchange="loadAptitudeQuestions()">
+                        <option value="">All Levels</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="aptitudeContainer" class="question-workspace"></div>
+        </section>
+
+        <!-- 4. TECHNICAL INTERVIEW PREP VIEW -->
+        <section id="technical-view" class="view hidden">
+            <div class="section-header">
+                <h2>Role-Based Technical Interview Preparation</h2>
+                <p>Switch between career roles to practice technical MCQs and review common interview Q&A.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="pill-group" id="techRoleTabs">
+                    <button class="pill active" data-role="FRONTEND_DEVELOPER" onclick="selectTechRole('FRONTEND_DEVELOPER', this)">Frontend Developer</button>
+                    <button class="pill" data-role="BACKEND_DEVELOPER" onclick="selectTechRole('BACKEND_DEVELOPER', this)">Backend Developer</button>
+                    <button class="pill" data-role="DATA_ANALYST" onclick="selectTechRole('DATA_ANALYST', this)">Data Analyst</button>
+                </div>
+                <div class="subtab-group">
+                    <button id="subtabMcq" class="subtab active" onclick="switchTechSubtab('mcq')">Technical MCQs</button>
+                    <button id="subtabQa" class="subtab" onclick="switchTechSubtab('qa')">Interview Q&A</button>
+                </div>
+            </div>
+
+            <div id="techMcqSection">
+                <div class="filter-row-right">
+                    <label for="techDifficulty">Difficulty:</label>
+                    <select id="techDifficulty" onchange="loadTechnicalQuestions()">
+                        <option value="">All Levels</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div id="techMcqContainer" class="question-workspace"></div>
+            </div>
+
+            <div id="techQaSection" class="hidden">
+                <div id="techQaContainer" class="qa-list"></div>
+            </div>
+        </section>
+
+        <!-- 5. MINI MOCK TEST VIEW -->
+        <section id="mock-test-view" class="view hidden">
+            <!-- Pre-Test Screen -->
+            <div id="mockPreTest" class="panel mock-intro">
+                <h2>Mini Mock Test</h2>
+                <p>Test your readiness with a timed mix of Aptitude and Technical questions.</p>
+                <div class="mock-stats-row">
+                    <div class="stat-box">
+                        <span class="stat-value" id="mockInfoQuestions">10</span>
+                        <span class="stat-label">Questions</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="mockInfoDuration">10 min</span>
+                        <span class="stat-label">Duration</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Auto</span>
+                        <span class="stat-label">Submit on Timeout</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-lg" onclick="startMockTest()">Start Mock Test</button>
+            </div>
+
+            <!-- Active Test Screen -->
+            <div id="mockActiveTest" class="hidden">
+                <div class="mock-topbar">
+                    <div class="mock-progress-text">Question <span id="mockCurrentNum">1</span> of <span id="mockTotalNum">10</span></div>
+                    <div class="mock-timer" id="mockTimerDisplay">10:00</div>
+                    <button class="btn btn-danger" onclick="submitMockTest(false)">Submit Mock Test</button>
+                </div>
+                <div class="mock-layout">
+                    <div id="mockQuestionArea" class="question-workspace"></div>
+                    <div class="mock-palette-panel">
+                        <h4>Question Palette</h4>
+                        <div id="mockPalette" class="palette-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="mockResults" class="hidden">
+                <div class="panel results-summary">
+                    <h2>Mock Test Results</h2>
+                    <div class="results-grid">
+                        <div class="result-stat highlight">
+                            <span class="stat-value" id="resPercentage">0%</span>
+                            <span class="stat-label">Percentage</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-value" id="resScore">0 / 0</span>
+                            <span class="stat-label">Total Score</span>
+                        </div>
+                        <div class="result-stat correct">
+                            <span class="stat-value" id="resCorrect">0</span>
+                            <span class="stat-label">Correct</span>
+                        </div>
+                        <div class="result-stat incorrect">
+                            <span class="stat-value" id="resIncorrect">0</span>
+                            <span class="stat-label">Incorrect</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="resetMockTestView()">Take Another Mock Test</button>
+                </div>
+                <div id="mockReviewList" class="review-list"></div>
+            </div>
+        </section>
+
+        <!-- 6. RESUME ANALYZER VIEW -->
+        <section id="resume-view" class="view hidden">
+            <div class="section-header">
+                <h2>Resume Analyzer</h2>
+                <p>Compare your resume against a target job description using rule-based skill matching.</p>
+            </div>
+
+            <div class="panel">
+                <form onsubmit="handleResumeAnalyze(event)">
+                    <div class="form-group">
+                        <label for="resumeRole">Select Target Career Role</label>
+                        <select id="resumeRole" required>
+                            <option value="FRONTEND_DEVELOPER">Frontend Developer</option>
+                            <option value="BACKEND_DEVELOPER">Backend Developer</option>
+                            <option value="DATA_ANALYST">Data Analyst</option>
+                        </select>
+                    </div>
+                    <div class="resume-inputs-grid">
+                        <div class="form-group">
+                            <label for="resumeText">Paste Your Resume Content</label>
+                            <textarea id="resumeText" rows="9" required minlength="20" placeholder="Paste your skills, education, projects, and experience here..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="jdText">Paste Job Description</label>
+                            <textarea id="jdText" rows="9" required minlength="20" placeholder="Paste the job description or required skills here..."></textarea>
+                        </div>
+                    </div>
+                    <div id="resumeError" class="alert alert-error hidden"></div>
+                    <button type="submit" class="btn btn-primary">Analyze Resume</button>
+                </form>
+            </div>
+
+            <div id="resumeResultPanel" class="panel hidden" style="margin-top: 20px;">
+                <div class="resume-score-header">
+                    <div>
+                        <h3>Estimated Skill Match</h3>
+                        <p id="resumeDisclaimer" class="muted"></p>
+                    </div>
+                    <div class="match-badge" id="resumeMatchPercent">0%</div>
+                </div>
+                <div class="skills-comparison-grid">
+                    <div>
+                        <h4>✅ Skills Found in Resume</h4>
+                        <div id="matchedSkillsList" class="chip-container"></div>
+                    </div>
+                    <div>
+                        <h4>⚠️ Missing Skills / Keywords</h4>
+                        <div id="missingSkillsList" class="chip-container"></div>
+                    </div>
+                </div>
+                <div class="suggestions-box">
+                    <h4>💡 Suggestions for Improvement</h4>
+                    <ul id="resumeSuggestionsList"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
